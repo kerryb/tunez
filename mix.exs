@@ -36,6 +36,7 @@ defmodule Tunez.MixProject do
   defp deps do
     # styler:sort
     [
+      {:ash, "~> 3.0"},
       {:bandit, "~> 1.5"},
       {:dns_cluster, "~> 0.2"},
       {:ecto_sql, "~> 3.10"},
@@ -55,6 +56,7 @@ defmodule Tunez.MixProject do
       {:phoenix_test, "~> 0.9", only: :test, runtime: false},
       {:postgrex, ">= 0.0.0"},
       {:req, "~> 0.5"},
+      {:sourceror, "~> 1.8", only: [:dev, :test]},
       {:styler, "~> 1.12", only: [:dev, :test], runtime: false},
       {:swoosh, "~> 1.16"},
       {:tailwind, "~> 0.2", runtime: Mix.env() == :dev},
