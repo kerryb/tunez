@@ -1,12 +1,11 @@
 defmodule TunezWeb.Artists.IndexLive do
+  @moduledoc false
   use TunezWeb, :live_view
 
   require Logger
 
   def mount(_params, _session, socket) do
-    socket =
-      socket
-      |> assign(:page_title, "Artists")
+    socket = assign(socket, :page_title, "Artists")
 
     {:ok, socket}
   end
@@ -18,9 +17,7 @@ defmodule TunezWeb.Artists.IndexLive do
       %{id: "test-artist-3", name: "Test Artist 3"}
     ]
 
-    socket =
-      socket
-      |> assign(:artists, artists)
+    socket = assign(socket, :artists, artists)
 
     {:noreply, socket}
   end

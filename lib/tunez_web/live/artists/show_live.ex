@@ -1,4 +1,5 @@
 defmodule TunezWeb.Artists.ShowLive do
+  @moduledoc false
   use TunezWeb, :live_view
 
   require Logger
@@ -135,7 +136,8 @@ defmodule TunezWeb.Artists.ShowLive do
       if assigns.on do
         JS.push("unfollow")
       else
-        JS.push("follow")
+        "follow"
+        |> JS.push()
         |> JS.transition("animate-spin")
       end
 

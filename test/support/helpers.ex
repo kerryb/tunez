@@ -1,4 +1,5 @@
 defmodule Tunez.Support.Helpers do
+  @moduledoc false
   require Ash.Query
 
   @doc """
@@ -9,8 +10,7 @@ defmodule Tunez.Support.Helpers do
       iex> Tunez.Support.Helpers.time_ago(5, :second)
   """
   def ago(seconds, unit) when is_integer(seconds) do
-    DateTime.utc_now()
-    |> DateTime.add(-seconds, unit)
+    DateTime.add(DateTime.utc_now(), -seconds, unit)
   end
 
   @doc """
@@ -37,14 +37,15 @@ defmodule Tunez.Support.Helpers do
 
   The bang version of the `get_by_name` helper function.
   """
+
+  # ------ Selectors --------------------------------------------------------
+
   def get_by_name!(resource, name, opts \\ []) do
     case get_by_name(resource, name, opts) do
       nil -> raise RuntimeError, "No results returned"
       result -> result
     end
   end
-
-  # ------ Selectors --------------------------------------------------------
 
   @doc "HTML selector for flash messages."
   def flash(type), do: ":not(#server-error, #client-error) > div.flash-#{type}"

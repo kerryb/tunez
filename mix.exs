@@ -34,35 +34,32 @@ defmodule Tunez.MixProject do
   #
   # Type `mix help deps` for examples and options.
   defp deps do
+    # styler:sort
     [
+      {:bandit, "~> 1.5"},
+      {:dns_cluster, "~> 0.2"},
+      {:ecto_sql, "~> 3.10"},
+      {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
+      {:gettext, "~> 1.0.0"},
+      {:heroicons,
+       github: "tailwindlabs/heroicons", tag: "v2.1.1", sparse: "optimized", app: false, compile: false, depth: 1},
+      {:igniter, "~> 0.3", only: [:dev]},
+      {:jason, "~> 1.2"},
+      {:lazy_html, ">= 0.0.0", only: :test},
       {:phoenix, "~> 1.8.0"},
       {:phoenix_ecto, "~> 4.5"},
-      {:ecto_sql, "~> 3.10"},
-      {:postgrex, ">= 0.0.0"},
       {:phoenix_html, "~> 4.1"},
+      {:phoenix_live_dashboard, "~> 0.9"},
       {:phoenix_live_reload, "~> 1.2", only: :dev},
       {:phoenix_live_view, "~> 1.2"},
-      {:phoenix_live_dashboard, "~> 0.9"},
-      {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
-      {:tailwind, "~> 0.2", runtime: Mix.env() == :dev},
-      {:heroicons,
-       github: "tailwindlabs/heroicons",
-       tag: "v2.1.1",
-       sparse: "optimized",
-       app: false,
-       compile: false,
-       depth: 1},
-      {:swoosh, "~> 1.16"},
+      {:phoenix_test, "~> 0.9", only: :test, runtime: false},
+      {:postgrex, ">= 0.0.0"},
       {:req, "~> 0.5"},
+      {:styler, "~> 1.12", only: [:dev, :test], runtime: false},
+      {:swoosh, "~> 1.16"},
+      {:tailwind, "~> 0.2", runtime: Mix.env() == :dev},
       {:telemetry_metrics, "~> 1.0"},
-      {:telemetry_poller, "~> 1.0"},
-      {:gettext, "~> 1.0.0"},
-      {:jason, "~> 1.2"},
-      {:dns_cluster, "~> 0.2"},
-      {:bandit, "~> 1.5"},
-      {:igniter, "~> 0.3", only: [:dev]},
-      {:lazy_html, ">= 0.0.0", only: :test},
-      {:phoenix_test, "~> 0.9", only: :test, runtime: false}
+      {:telemetry_poller, "~> 1.0"}
     ]
   end
 
