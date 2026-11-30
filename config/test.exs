@@ -2,7 +2,8 @@ import Config
 
 config :ash,
   policies: [show_policy_breakdowns?: true],
-  keyset_signing_secret: "5m6DPN0TQIsbeyVeRX+rMRGJRsttm6FvZN0RkIMBPrE"
+  keyset_signing_secret: "5m6DPN0TQIsbeyVeRX+rMRGJRsttm6FvZN0RkIMBPrE",
+  disable_async?: true
 
 # Print only warnings and errors during test
 config :logger, level: :warning
