@@ -43,7 +43,7 @@ defmodule TunezWeb.Layouts do
       <%= if @current_user do %>
         {live_render(@socket, TunezWeb.NotificationsLive, sticky: true, id: :notifications_container)}
 
-        <div class="!ml-8">
+        <div class="ml-8!">
           <div
             tabindex="0"
             role="button"
@@ -56,7 +56,7 @@ defmodule TunezWeb.Layouts do
           <ul
             id="user-menu"
             tabindex="0"
-            class="hidden z-[1] p-2 mt-3 shadow rounded-lg w-fit-content absolute right-0 bg-white text-sm"
+            class="hidden z-1 p-2 mt-3 shadow rounded-lg w-fit-content absolute right-0 bg-white text-sm"
           >
             <li class="border-b border-gray-300 p-2 pt-0">
               <p>

@@ -397,7 +397,7 @@ defmodule TunezWeb.CoreComponents do
     ~H"""
     <.form_control class={@container_class} errors={@errors}>
       <.label for={@id}>{@label}</.label>
-      <textarea id={@id} name={@name} class={[form_input_styles(), @class, "min-h-[6rem]"]} {@rest}><%= Phoenix.HTML.Form.normalize_value("textarea", @value) %></textarea>
+      <textarea id={@id} name={@name} class={[form_input_styles(), @class, "min-h-24"]} {@rest}><%= Phoenix.HTML.Form.normalize_value("textarea", @value) %></textarea>
       <.error :for={msg <- @errors}>{msg}</.error>
     </.form_control>
     """
@@ -521,7 +521,7 @@ defmodule TunezWeb.CoreComponents do
           tabindex="0"
           class={[
             @responsive &&
-              "max-sm:hidden max-sm:absolute max-sm:right-0 max-sm:bg-white max-sm:shadow max-sm:rounded sm:!block"
+              "max-sm:hidden max-sm:absolute max-sm:right-0 max-sm:bg-white max-sm:shadow max-sm:rounded sm:block!"
           ]}
         >
           <div class={[

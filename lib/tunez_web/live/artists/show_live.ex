@@ -2,8 +2,6 @@ defmodule TunezWeb.Artists.ShowLive do
   @moduledoc false
   use TunezWeb, :live_view
 
-  require Logger
-
   def mount(_params, _session, socket) do
     {:ok, socket}
   end
@@ -78,7 +76,7 @@ defmodule TunezWeb.Artists.ShowLive do
         <.cover_image image={@album.cover_image_url} />
       </div>
       <div class="flex-1">
-        <.header class="pl-3 pr-2 !m-0">
+        <.header class="pl-3 pr-2 m-0!">
           <.h2>
             {@album.name} ({@album.year_released})
           </.h2>
