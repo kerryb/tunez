@@ -104,7 +104,8 @@ config :tunez, TunezWeb.Endpoint,
 
 config :tunez,
   ecto_repos: [Tunez.Repo],
-  generators: [timestamp_type: :utc_datetime]
+  generators: [timestamp_type: :utc_datetime],
+  ash_domains: [Tunez.Music]
 
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
