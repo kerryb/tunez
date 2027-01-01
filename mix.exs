@@ -37,6 +37,7 @@ defmodule Tunez.MixProject do
     # styler:sort
     [
       {:ash, "~> 3.0"},
+      {:ash_phoenix, "~> 2.0"},
       {:ash_postgres, "~> 2.0"},
       {:bandit, "~> 1.5"},
       {:dns_cluster, "~> 0.2"},
