@@ -2,16 +2,14 @@ defmodule TunezWeb.Artists.ShowLive do
   @moduledoc false
   use TunezWeb, :live_view
 
+  alias Tunez.Music
+
   def mount(_params, _session, socket) do
     {:ok, socket}
   end
 
-  def handle_params(_params, _url, socket) do
-    artist = %{
-      id: "test-artist-1",
-      name: "Artist Name",
-      biography: "Sample biography content here"
-    }
+  def handle_params(%{"id" => id}, _url, socket) do
+    artist = Music.read_artist_by_id!(id)
 
     albums = [
       %{
